@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Portfolio</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <script src="https://unpkg.com/typed.js@2.0.15/dist/typed.umd.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "poppins", sans-serif;
+        }
+
+        body {
+            color: #ededed;
+            background-color: #121212;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 10%;
+            background: #051129;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo {
+            position: relative;
+            font-size: 25px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0;
+            animation: slideRight 1s ease forwards;
+        }
+
+        .navbar {
+            display: flex;
+        }
+
+        .navbar a {
+            display: inline-block;
+            font-size: 25px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 35px;
+            transition: 0.3s;
+            opacity: 0;
+            animation: slideTop 0.5s ease forwards;
+            animation-delay: calc(0.2s * var(--i));
+        }
+
+        .navbar a:hover {
+            color: rgb(96, 81, 233);
+        }
+
+        .Accueil {
+            position: relative;
+            width: 105%;
+            justify-content: space-between;
+            height: 100vh;
+            background-color: #121212;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px 10% 0;
+        }
+
+        .Accueil-content {
+            max-width: 550px;
+        }
+
+        .Accueil-content h3 {
+            font-size: 29px;
+            font-weight: 700;
+            opacity: 0;
+            animation: slideBottom 1s ease forwards;
+            animation-delay: 0.7s;
+        }
+
+        .Accueil-content h3:nth-of-type(2) {
+            margin-bottom: 29px;
+            animation: slideTop 1s ease forwards;
+            animation-delay: 0.7s;
+        }
+
+        .Accueil-content h3 span {
+            color: rgb(96, 81, 233);
+        }
+
+        .Accueil-content h1 {
+            font-size: 40px;
+            font-weight: 700;
+            margin: -3px 0;
+            opacity: 0;
+            animation: slideRight 1s ease forwards;
+            animation-delay: 1s;
+        }
+
+        .Accueil-content p {
+            font-size: 20px;
+            opacity: 0;
+            animation: slideLeft 1s ease forwards;
+            animation-delay: 1s;
+        }
+
+        .Accueil-sci a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: transparent;
+            border: 2px solid rgb(96, 81, 233);
+            border-radius: 50%;
+            font-size: 20px;
+            color: rgb(96, 85, 189);
+            text-decoration: none;
+            transition: 0.5s ease;
+            opacity: 0;
+            animation: slideLeft 1s ease forwards;
+            animation-delay: calc(0.2s * var(--i));
+            margin: 30px 15px 30px 0;
+        }
+
+        .Accueil-sci a:hover {
+            background: rgb(96, 81, 233);
+            color: rgb(10, 10, 10);
+            box-shadow: 0 0 20px rgb(96, 81, 233);
+        }
+
+        .Accueil-img img {
+            border-radius: 200px;
+            box-shadow:
+                0 0 5px rgb(119, 33, 218),
+                0 0 25px rgb(119, 33, 218),
+                0 0 50px rgb(119, 33, 218),
+                0 0 100px rgb(119, 33, 218);
+        }
+
+        .btn-box {
+            display: inline-block;
+            padding: 12px 28px;
+            background: rgb(96, 81, 233);
+            border-radius: 40px;
+            font-size: 16px;
+            color: #081b29;
+            letter-spacing: 1px;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0;
+            animation: slideTop 1s ease forwards;
+            animation-delay: 2s;
+            box-shadow:
+                0 0 5px rgb(96, 81, 233),
+                0 0 25px rgb(96, 81, 233);
+        }
+
+        .btn-box:hover {
+            box-shadow:
+                0 0 5px rgb(119, 33, 218),
+                0 0 25px rgb(119, 33, 218),
+                0 0 50px rgb(119, 33, 218),
+                0 0 100px rgb(119, 33, 218),
+                0 0 200px rgb(119, 33, 218);
+        }
+
+        @keyframes slideRight {
+            0% {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideLeft {
+            0% {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideTop {
+            0% {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideBottom {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0px);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 739px) {
+            header {
+                padding: 10px 20px;
+            }
+
+            header .navbar {
+                display: none;
+            }
+
+            .menu_toggle {
+                height: 50px;
+                width: 50px;
+                background-color: #fff;
+                position: fixed;
+                right: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                z-index: 1000;
+                border-radius: 6px;
+            }
+
+            .menu_toggle::before {
+                position: absolute;
+                content: "";
+                height: 3px;
+                width: 28px;
+                background-color: rgb(96, 81, 233);
+                border-radius: 6px;
+                box-shadow: 0 10px 0 rgb(96, 81, 233);
+                transform: translateY(-10px);
+                transition: 0.5s;
+            }
+
+            .menu_toggle.active::before {
+                transform: rotate(135deg);
+                box-shadow: 0 0 0 rgb(96, 81, 233);
+            }
+
+            .menu_toggle::after {
+                position: absolute;
+                content: "";
+                height: 3px;
+                width: 28px;
+                background-color: rgb(96, 81, 233);
+                border-radius: 6px;
+                transform: translateY(10px);
+                transition: 0.5s;
+            }
+
+            .menu_toggle.active::after {
+                transform: rotate(-135deg);
+            }
+
+            header .navbar.responsive {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #101233;
+                backdrop-filter: blur(5px);
+                z-index: 50;
+                opacity: 0.7;
+            }
+
+            header .navbar.responsive a {
+                font-size: 20px;
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Naomie.</a>
+        <nav class="navbar">
+            <a href="index.html" style="--i: 2" class="active">Accueil</a>
+            <a href="propos.html" style="--i: 1">A propos</a>
+            <a href="services.html" style="--i: 3">Services</a>
+            <a href="competence.html" style="--i: 4">Competences</a>
+            <a href="projet.html" style="--i: 5">Projets</a>
+            <a href="contact.html" style="--i: 6">Contact</a>
+        </nav>
+        <div class="menu_toggle"></div>
+    </header>
+    <section class="Accueil">
+        <div class="Accueil-content">
+            <h3>Bonjour, moi c'est</h3>
+            <h1>Njofang Naomie</h1>
+            <h3>Et je suis <span class="text"></span></h3>
+            <p>
+                Je suis &eacute;tudiante en G&eacute;nie Logiciel,
+                sp&eacute;cialis&eacute;e dans le d&eacute;veloppement web et la
+                conception d'interfaces avec figma, passionn&eacute;e de
+                cr&eacute;ation digitale. <br />
+                Frontend, backend, UX/UI, j'apprends chaque jour &agrave; maitriser
+                les outils du developpement web moderne et je construis des projets
+                concrets pour progresser.
+            </p>
+            <div class="Accueil-sci">
+                <a href="https://m.me/Naomie La Fleur" target="_blank" rel="noopener noreferrer" style="--i: 7"><i
+                        class="bx bxl-facebook"></i></a>
+                <a href="https://https://www.instagram.com/Naomie jess" target="_blank" rel="noopener noreferrer"
+                    style="--i: 8"><i class="bx bxl-instagram"></i></a>
+                <a href="https://wa.me/237659630295?text=Bonjour%2C%20je%20viens%20de%20visiter%20votre%20portfolio%20et%20j%27aimerais%20discuter%20d%27un%20projet%20avec%20vous."
+                    target="_blank" rel="noopener noreferrer" style="--i: 9"><i class="bx bxl-whatsapp"></i></a>
+                <a href="https://https://www.tiktok.com/@naomiejessica3" target="_blank" rel="noopener noreferrer"
+                    style="--i: 10"><i class="bx bxl-tiktok"></i></a>
+            </div>
+            <a href="files/CV Naomie.pdf" download class="btn-box">T&eacute;l&eacute;charger mon cv</a>
+        </div>
+        <div class="Accueil-img">
+            <img src="img/me.jpg" width="300px" height="285px" />
+        </div>
+
+        <span class="Accueil-imgHover"></span>
+    </section>
+    <script src="main.js"></script>
+    <script>
+        var menu_toggle = document.querySelector(".menu_toggle");
+        var navbar = document.querySelector(".navbar");
+        menu_toggle.onclick = function () {
+            menu_toggle.classList.toggle("active");
+            navbar.classList.toggle("responsive");
+        };
+    </script>
+</body>
+
+</html>
